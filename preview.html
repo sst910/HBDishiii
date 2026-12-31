@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ishiii ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Patrick+Hand&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #fff8ed;
+  --pink: #f4d5d1;
+  --rose: #b66d78;
+  --brown: #684d43;
+  --paper: #fffdf8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(circle at 15% 20%, #f6dfd8 0 5%, transparent 6%),
+    radial-gradient(circle at 85% 75%, #f2dfd0 0 7%, transparent 8%),
+    var(--cream);
+}
+
+.small-title {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 24px;
+  color: var(--rose);
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(55px, 12vw, 115px);
+  font-weight: normal;
+  color: var(--rose);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.hero h2 {
+  font-family: 'Patrick Hand', cursive;
+  font-size: clamp(25px, 5vw, 40px);
+  font-weight: normal;
+}
+
+.hero p {
+  max-width: 520px;
+  line-height: 2;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.btn {
+  border: none;
+  background: var(--rose);
+  color: white;
+  padding: 14px 27px;
+  border-radius: 30px;
+  transition: .3s;
+  margin-top: 15px;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  background: var(--brown);
+}
+
+.section {
+  padding: 85px 20px;
+  max-width: 950px;
+  margin: auto;
+  text-align: center;
+}
+
+.heading {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(35px, 7vw, 55px);
+  font-weight: normal;
+  color: var(--rose);
+}
+
+.subheading {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 23px;
+  margin: 12px 0 35px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.memory {
+  background: var(--paper);
+  padding: 30px 20px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px #75564b15;
+  transform: rotate(var(--rotation));
+  transition: .3s;
+}
+
+.memory:hover {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.memory span {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.memory p {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 21px;
+}
+
+.letter-section {
+  background: #f5e3d9;
+  padding: 80px 20px;
+}
+
+.letter {
+  max-width: 720px;
+  margin: auto;
+  background: var(--paper);
+  padding: clamp(25px, 6vw, 55px);
+  line-height: 2;
+  box-shadow: 0 8px 25px #654b4218;
+  transform: rotate(-1deg);
+}
+
+.letter h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 37px;
+  color: var(--rose);
+  margin-bottom: 20px;
+  font-weight: normal;
+}
+
+.letter p { margin-bottom: 17px; }
+
+.signature {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 25px;
+  color: var(--rose);
+}
+
+.wish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.wish {
+  background: #f5e4dc;
+  padding: 24px 12px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 21px;
+  transition: .3s;
+}
+
+.wish:hover { transform: scale(1.04); }
+
+.cake-section {
+  text-align: center;
+  padding: 85px 20px;
+  background: #f5e3d9;
+}
+
+.cake {
+  font-size: 105px;
+  display: inline-block;
+  animation: bounce 2s infinite;
+  margin: 20px;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+
+.footer {
+  text-align: center;
+  padding: 55px 20px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 23px;
+}
+
+.music {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 10;
+  background: var(--rose);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 18px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 20;
+  animation: float 6s linear forwards;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #38251dcc;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active { display: flex; }
+
+.modal-card {
+  max-width: 440px;
+  width: 100%;
+  background: var(--paper);
+  text-align: center;
+  padding: 35px 25px;
+  border-radius: 8px;
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-card h2 {
+  font-family: 'DM Serif Display', serif;
+  color: var(--rose);
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.modal-card p { line-height: 1.9; }
+
+@media(max-width: 600px) {
+  .section { padding: 60px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section class="hero">
+  <div class="small-title">A little surprise made with love ♡</div>
+
+  <h1>Happy Birthday</h1>
+
+  <h2>My dearest Ishiii 🎀</h2>
+
+  <p>
+    Today is not just another day.
+    Today is the day someone truly wonderful
+    came into this world. And that someone is YOU!
+  </p>
+
+  <button class="btn" onclick="scrollToSection('memories')">
+    Open your surprise ♡
+  </button>
+</section>
+
+<!-- LITTLE THINGS -->
+<section class="section" id="memories">
+  <h2 class="heading">A Little Collection of Love</h2>
+  <p class="subheading">Little reminders of how special you are ♡</p>
+
+  <div class="memory-grid">
+    <div class="memory" style="--rotation:-2deg">
+      <span>🌷</span>
+      <p>Your beautiful smile</p>
+    </div>
+
+    <div class="memory" style="--rotation:2deg">
+      <span>🧸</span>
+      <p>Your adorable little ways</p>
+    </div>
+
+    <div class="memory" style="--rotation:-1deg">
+      <span>🎀</span>
+      <p>Your lovely personality</p>
+    </div>
+
+    <div class="memory" style="--rotation:2deg">
+      <span>☁️</span>
+      <p>The comfort you bring</p>
+    </div>
+
+    <div class="memory" style="--rotation:-2deg">
+      <span>🦋</span>
+      <p>Your beautiful soul</p>
+    </div>
+
+    <div class="memory" style="--rotation:1deg">
+      <span>💗</span>
+      <p>Simply being YOU</p>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section">
+  <div class="letter">
+    <h2>Dear Ishiii, ♡</h2>
+
+    <p>
+      Happiest birthday to youuu! I hope you know how
+      incredibly special you are and how much happiness
+      your existence brings into this world.
+    </p>
+
+    <p>
+      Some people make life feel a little brighter
+      without even trying. You are one of those people.
+      Your smile, your laughter, your silly moments,
+      and all the little things about you are precious.
+    </p>
+
+    <p>
+      I wish you a life full of beautiful surprises,
+      genuine people, peaceful mornings, exciting
+      adventures, and nights where you sleep with
+      a happy heart.
+    </p>
+
+    <p>
+      May every dream you secretly hold close come true.
+      May you always find reasons to smile, even on
+      the difficult days. And may you never forget
+      how deserving you are of love and happiness.
+    </p>
+
+    <p>
+      Thank you for being you. Never change that
+      beautiful heart of yours.
+    </p>
+
+    <p class="signature">
+      With endless love and hugs,<br>
+      Your secret birthday cheerleader ♡
+    </p>
+  </div>
+</section>
+
+<!-- WISHES -->
+<section class="section">
+  <h2 class="heading">My Wishes For You</h2>
+  <p class="subheading">A little happiness, wrapped up just for you.</p>
+
+  <div class="wish-grid">
+    <div class="wish">♡ Endless happiness</div>
+    <div class="wish">🌷 Beautiful friendships</div>
+    <div class="wish">✨ Dreams coming true</div>
+    <div class="wish">☁️ Peaceful days</div>
+    <div class="wish">🦋 New adventures</div>
+    <div class="wish">💗 Lots of love</div>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section class="cake-section">
+  <h2 class="heading">It's Cake Time!</h2>
+  <p class="subheading">Close your eyes and make a wish, birthday girl ♡</p>
+
+  <div class="cake">🎂</div>
+
+  <br>
+
+  <button class="btn" onclick="openCake()">
+    Cut the cake! 🎀
+  </button>
+</section>
+
+<!-- SURPRISE POPUP -->
+<div class="modal" id="birthdayModal">
+  <div class="modal-card">
+    <h2>Happiest Birthday!!</h2>
+
+    <p>
+      Ishiii, I hope this year gives you
+      a thousand reasons to smile.
+      You deserve all the magic in the world.
+    </p>
+
+    <div style="font-size:45px;margin:20px">
+      🎂 💗 🥳 ✨
+    </div>
+
+    <button class="btn" onclick="closeCake()">
+      One big hug! ♡
+    </button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Made with love, only for Ishiii ♡
+  <p style="font-size:16px;margin-top:10px">
+    The world is a little sweeter with you in it.
+  </p>
+</footer>
+
+<button class="music" id="musicButton" onclick="toggleMusic()">
+  ♫ Play birthday music
+</button>
+
+<script>
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+function openCake() {
+  document.getElementById('birthdayModal').classList.add('active');
+}
+
+function closeCake() {
+  document.getElementById('birthdayModal').classList.remove('active');
+}
+
+document.getElementById('birthdayModal').addEventListener('click', e => {
+  if (e.target.id === 'birthdayModal') closeCake();
+});
+
+/* FLOATING HEARTS */
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = ['♡', '♥', '💗', '✨', '🌷'][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+  heart.style.color = '#bd7780';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 850);
+
+/* BACKGROUND BIRTHDAY MELODY */
+let audioContext;
+let musicPlaying = false;
+let timer;
+let noteIndex = 0;
+
+const melody = [
+  [392, .35], [392, .35], [440, .7],
+  [392, .7], [523.25, .7], [493.88, 1.1],
+  [392, .35], [392, .35], [440, .7],
+  [392, .7], [587.33, .7], [523.25, 1.1],
+  [392, .35], [392, .35], [783.99, .7],
+  [659.25, .7], [523.25, .7], [493.88, .7],
+  [440, 1.1], [698.46, .35], [698.46, .35],
+  [659.25, .7], [523.25, .7], [587.33, .7],
+  [523.25, 1.2]
+];
+
+function playNote(frequency, duration) {
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = 'sine';
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    .10, audioContext.currentTime + .03
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    .0001, audioContext.currentTime + duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + duration + .05);
+}
+
+function nextNote() {
+  if (!musicPlaying) return;
+
+  const [frequency, duration] = melody[noteIndex];
+
+  playNote(frequency, duration);
+  noteIndex = (noteIndex + 1) % melody.length;
+
+  timer = setTimeout(nextNote, duration * 1000 + 100);
+}
+
+async function toggleMusic() {
+  const button = document.getElementById('musicButton');
+
+  if (!audioContext) {
+    const AudioClass = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioClass) {
+      alert('Music is not supported by this browser.');
+      return;
+    }
+
+    audioContext = new AudioClass();
+  }
+
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearTimeout(timer);
+    button.textContent = '♫ Play birthday music';
+  } else {
+    await audioContext.resume();
+    musicPlaying = true;
+    button.textContent = '♫ Pause music';
+    nextNote();
+  }
+}
+</script>
+
+</body>
+</html>
